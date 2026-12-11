@@ -63,5 +63,14 @@ if (form) {
       valid = false;
     }
 
-}   
+ if (valid) {
+      let msg = document.getElementById("signUpMessage");
+      msg.innerHTML = "Account created successfully!";
+      msg.style.color = "#c6ff00";
+
+      setTimeout(function () {
+        window.location.href = "signin.html";
+      }, 2000);
+    }
+  });
 }

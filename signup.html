@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Sign Up | Threaded Stories</title>
+  <link rel="stylesheet" href="style/mystyle.css">
+</head>
+<body class="login-page">
+
+  <!-- Header -->
+  <header class="login-header">
+    <a href="dashboard.html" class="home-btn">HOME</a>
+  </header>
+
+  <!-- Sign Up Form -->
+  <section class="login-container">
+    <div class="login-card">
+      <p class="season">JOIN THE LEGACY</p>
+      <h1>Customer Sign Up</h1>
+      <p class="login-desc">Sign up to create your account and wear your story.</p>
+
+      <form id="signUpForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name">
+          <small id="nameError" class="error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="text" id="email" placeholder="name@example.com">
+          <small id="emailError" class="error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password">
+          <small id="passwordError" class="error"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password">
+          <small id="confirmPasswordError" class="error"></small>
+        </div>
+
+        <div class="remember">
+          <label>
+            <input type="checkbox" id="terms"> I agree to the Terms &amp; Conditions
+          </label>
+          <small id="termsError" class="error"></small>
+        </div>
+
+        <button type="submit" class="login-btn">SIGN UP</button>
+        <p id="signUpMessage" class="login-message"></p>
+      </form>
+
+      <p class="signup-text">
+        Already have an account? <a href="signin.html">Sign In</a>
+      </p>
+    </div>
+  </section>
+
+  <script src="signup_valid.js"></script>
+</body>
+</html>

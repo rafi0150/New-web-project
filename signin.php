@@ -45,9 +45,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    foreach ($errors as $error) {
-        echo "<p>$error</p>";
-    }
+    // foreach ($errors as $error) {
+    //     echo "<p>$error</p>";
+    // }
+    if (count($errors) > 0) {
+    header("Location: signin.html?error=" . urlencode($errors[0]));
+    exit();
+}
 }
 
 ?>

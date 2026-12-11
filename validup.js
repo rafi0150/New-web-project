@@ -44,5 +44,15 @@ if (form) {
     } else {
       showSuccess(password);
     }
+    // Confirm password validation
+    if (confirmPassword.value === "") {
+      showError(confirmPassword, "confirmPasswordError", "Please confirm your password.");
+      valid = false;
+    } else if (confirmPassword.value !== password.value) {
+      showError(confirmPassword, "confirmPasswordError", "Passwords do not match.");
+      valid = false;
+    } else {
+      showSuccess(confirmPassword);
+    }
 
     

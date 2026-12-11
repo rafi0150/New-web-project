@@ -1,8 +1,8 @@
 const form = document.getElementById("loginForm");
-
+if (form) {
 form.addEventListener("submit", function (event) {
 
-    event.preventDefault();
+    // event.preventDefault();
 
     clearErrors();
 
@@ -53,17 +53,12 @@ form.addEventListener("submit", function (event) {
 
     // Success
 
-    if (valid) {
-
-        document.getElementById("loginMessage").innerHTML =
-            "Form validation successful!";
-
-        document.getElementById("loginMessage").style.color = "#c6ff00";
-
+    if (!valid) {
+        event.preventDefault();
     }
 
 });
-
+}
 
 // ---------- Functions ----------
 

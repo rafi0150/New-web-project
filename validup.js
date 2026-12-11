@@ -56,3 +56,12 @@ if (form) {
     }
 
     
+
+    // Terms validation
+    if (!terms.checked) {
+      document.getElementById("termsError").innerHTML = "You must agree to the Terms & Conditions.";
+      valid = false;
+    }
+
+}   
+}

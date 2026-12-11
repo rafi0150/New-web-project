@@ -63,7 +63,7 @@ if (form) {
       valid = false;
     }
 
- if (!valid) {
+    if (!valid) {
       event.preventDefault();
     }
   });

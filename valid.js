@@ -1,6 +1,7 @@
 const form = document.getElementById("loginForm");
+
 if (form) {
-form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", function (event) {
 
     // event.preventDefault();
 
@@ -33,31 +34,20 @@ form.addEventListener("submit", function (event) {
 
     // Password Validation
 
-    if (password.value === "") {
-
-        showError(password, "passwordError", "Password is required.");
-
-        valid = false;
-
+  if (password.value === "") {
+      showError(password, "passwordError", "Password is required.");
+      valid = false;
     } else if (password.value.length < 6) {
-
-        showError(password, "passwordError", "Password must be at least 6 characters.");
-
-        valid = false;
-
+      showError(password, "passwordError", "Password must be at least 6 characters.");
+      valid = false;
     } else {
-
-        showSuccess(password);
-
+      showSuccess(password);
     }
-
-    // Success
 
     if (!valid) {
-        event.preventDefault();
+      event.preventDefault();
     }
-
-});
+  });
 }
 
 // ---------- Functions ----------
@@ -110,4 +100,11 @@ function clearErrors() {
 
     document.getElementById("loginMessage").innerHTML = "";
 
+}
+if (window.location.search.includes("signup=success")) {
+    let msg = document.getElementById("loginMessage");
+    if (msg) {
+        msg.innerHTML = "Sign up successful! Please sign in.";
+        msg.style.color = "#c6ff00";
+    }
 }

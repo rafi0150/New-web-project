@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 VALUES ('$safeName', '$safeEmail', '$hashedPassword')";
 
         if (mysqli_query($conn, $sql)) {
-            header("Location: signin.html");
+            header("Location: signin.html?signup=success");
             exit();
         } else {
             echo "<p>Error: " . mysqli_error($conn) . "</p>";

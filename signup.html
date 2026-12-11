@@ -20,7 +20,7 @@
       <h1>Customer Sign Up</h1>
       <p class="login-desc">Sign up to create your account and wear your story.</p>
 
-      <form id="signUpForm" action="signup_process.php" method="POST"></form>  
+      <form id="signUpForm" action="signup.php" method="POST">
        <!-- to send data into the php file post method -->
       
         <div class="form-group">
@@ -49,7 +49,7 @@
 
         <div class="remember">
           <label>
-            <input type="checkbox" id="terms"> I agree to the Terms &amp; Conditions
+            <input type="checkbox" id="terms" name="terms" value="yes"> I agree to the Terms &amp; Conditions
           </label>
           <small id="termsError" class="error"></small>
         </div>

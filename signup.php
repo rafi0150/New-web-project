@@ -1,5 +1,6 @@
 <?php
 
+
 include "db.php";
 
 $errors = [];
@@ -11,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST["password"] ?? "";
     $confirmPassword = $_POST["confirmPassword"] ?? "";
     $terms = $_POST["terms"] ?? "";
+
 
     if (empty($fullName) || empty($email) ||
         empty($password) || empty($confirmPassword)) {
@@ -24,6 +26,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Invalid email.";
     }
+
 
     if (strlen($password) < 6) {
         $errors[] = "Password must be at least 6 characters.";
@@ -46,7 +49,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (mysqli_num_rows($checkResult) > 0) {
             $errors[] = "This email is already registered.";
         }
-    }else {
+    }
+
+    if (count($errors) == 0) {
+        $safeName = mysqli_real_escape_string($conn, $fullName);
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $sql = "INSERT INTO users (full_name, email, password)
+                VALUES ('$safeName', '$safeEmail', '$hashedPassword')";
+
+        if (mysqli_query($conn, $sql)) {
+            header("Location: signin.html");
+            exit();
+        } else {
+            echo "<p>Error: " . mysqli_error($conn) . "</p>";
+        }
+
+    } else {
         foreach ($errors as $error) {
             echo "<p>$error</p>";
         }

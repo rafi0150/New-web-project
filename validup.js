@@ -74,3 +74,29 @@ if (form) {
     }
   });
 }
+
+function showError(input, errorId, message) {
+  input.classList.add("errorBorder");
+  input.classList.remove("successBorder");
+  document.getElementById(errorId).innerHTML = message;
+}
+
+function showSuccess(input) {
+  input.classList.remove("errorBorder");
+  input.classList.add("successBorder");
+}
+
+function clearErrors() {
+  let errors = document.querySelectorAll(".error");
+  errors.forEach(function (item) {
+    item.innerHTML = "";
+  });
+
+  let fields = document.querySelectorAll("input");
+  fields.forEach(function (field) {
+    field.classList.remove("errorBorder");
+    field.classList.remove("successBorder");
+  });
+
+  document.getElementById("signUpMessage").innerHTML = "";
+}

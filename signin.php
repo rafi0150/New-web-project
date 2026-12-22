@@ -35,7 +35,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $user = mysqli_fetch_assoc($result);
 
             if (password_verify($password, $user["password"])) {
-                header("Location: dashboard.html?login=success");
+                // header("Location: index.html?login=success");
+                echo "success";
                 exit();
             } else {
                 $errors[] = "Wrong password.";
@@ -49,7 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     //     echo "<p>$error</p>";
     // }
     if (count($errors) > 0) {
-    header("Location: signin.html?error=" . urlencode($errors[0]));
+    // header("Location: signin.html?error=" . urlencode($errors[0]));
+    echo $errors[0];
     exit();
 }
 }

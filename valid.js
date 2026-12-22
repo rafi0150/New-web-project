@@ -3,7 +3,7 @@ const form = document.getElementById("loginForm");
 if (form) {
   form.addEventListener("submit", function (event) {
 
-    // event.preventDefault();
+    event.preventDefault(); // prevent the reload
 
     clearErrors();
 
@@ -44,11 +44,34 @@ if (form) {
       showSuccess(password);
     }
 
-    if (!valid) {
-      event.preventDefault();
+    //ajex
+     if (valid) {
+      let xhttp = new XMLHttpRequest();
+      xhttp.open("POST", "signin.php", true);
+      xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+      xhttp.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200) {
+          let msg = document.getElementById("loginMessage");
+
+          if (this.responseText.trim() === "success") {
+            window.location.href = "index.php?login=success";
+          } else {
+            msg.innerHTML = this.responseText;
+            msg.style.color = "red";
+          }
+        }
+      };
+
+      xhttp.send(
+        "email=" + encodeURIComponent(email.value.trim()) +
+        "&password=" + encodeURIComponent(password.value)
+      );
     }
-  });
+    });
 }
+
+   
 
 // ---------- Functions ----------
 

@@ -142,10 +142,11 @@
     <span>Bangladesh &middot; EN</span>
   </div> -->
 
-  <script>
-  if (window.location.search.includes("login=success")) {
-    alert("Sign in successful! Welcome back.");
+<?php
+  if (isset($_GET["login"]) && $_GET["login"] == "success") {
+      echo "<script>alert('Sign in successful! Welcome back.');</script>";
   }
-</script>
+
+  ?>
 </body>
 </html>

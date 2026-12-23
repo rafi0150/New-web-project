@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Check if email already exists
     if (count($errors) == 0) {
-        $safeEmail = mysqli_real_escape_string($conn, $email);
+        $safeEmail = mysqli_real_escape_string($conn, $email);//sql injection prevent kore
         $checkSql = "SELECT id FROM users WHERE email = '$safeEmail'";
         $checkResult = mysqli_query($conn, $checkSql);
 

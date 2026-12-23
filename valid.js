@@ -44,7 +44,7 @@ if (form) {
       showSuccess(password);
     }
 
-    //ajex
+    //ajax
      if (valid) {
       let xhttp = new XMLHttpRequest();
       xhttp.open("POST", "signin.php", true);

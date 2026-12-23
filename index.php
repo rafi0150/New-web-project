@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +26,11 @@
     <div class="header-right">
       <input type="text" id="searchInput" class="search" placeholder="Search jerseys..." autocomplete="off">
       <a href="Cart" class="cart-pill">MY BAG<b id="cartCount">0</b></a>
+      <?php if (isset($_SESSION["user_id"])): ?>
+      <a href="logout.php" class="signin-btn">LOGOUT</a>
+      <?php else: ?>
       <a href="signin.html" class="signin-btn">SIGN IN</a>
+      <?php endif; ?>
     </div>
   </header>
 
@@ -143,7 +148,7 @@
   </div> -->
 
 <?php
-  if (isset($_GET["login"]) && $_GET["login"] == "success") {
+  if (isset($_SESSION["user_id"]) && isset($_GET["login"]) && $_GET["login"]=="success") {
       echo "<script>alert('Sign in successful! Welcome back.');</script>";
   }
 

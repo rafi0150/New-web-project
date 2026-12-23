@@ -1,9 +1,8 @@
 <?php
 
+session_start();
+
 include "db.php";
-
-
-
 
 $errors = [];
 
@@ -35,9 +34,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $user = mysqli_fetch_assoc($result);
 
             if (password_verify($password, $user["password"])) {
-                // header("Location: index.html?login=success");
-                echo "success";
-                exit();
+             // header("Location: index.html?login=success");
+            session_regenerate_id(true);
+            $_SESSION["user_id"] = $user["id"];
+            $_SESSION["user_name"] = $user["full_name"];
+            echo "success";
+            exit();
             } else {
                 $errors[] = "Wrong password.";
             }
